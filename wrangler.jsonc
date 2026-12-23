@@ -1,0 +1,14 @@
+{
+  // Alex OS: der eigene Speicher. Abgleich, Erinnerungen, Kalender fürs Handy, Sprache im Check-in und die Anbindung an Claude.
+  "name": "alex-os-speicher",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  // Die Nummer ist ein Platzhalter. Wer über den Knopf anlegt, bekommt eine eigene Datenbank, und Cloudflare trägt ihre Nummer hier ein.
+  "d1_databases": [{ "binding": "DB", "database_name": "alex-os-speicher", "database_id": "849bddc9-e444-4510-aaf5-fb395db7d882" }],
+  // Schreibt im Check-in auf, was du sagst, und ordnet es ein. Im kostenlosen Tarif gibt es dafür jeden Tag ein Kontingent.
+  "ai": { "binding": "AI" },
+  // Schaut jede Minute, ob eine Erinnerung dran ist
+  "triggers": { "crons": ["* * * * *"] },
+  // Nur diese Adresse darf den Speicher ansprechen. Unter einer eigenen Domain erlaubt er sich selbst dazu.
+  "vars": { "URSPRUNG": "https://alexi8exi.github.io", "PFAD": "/alex-os/" }
+}
